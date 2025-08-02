@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kotha Lahari | Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-section {
+      height: 100vh;
+      background: linear-gradient(to right, #000, #111);
+      text-align: center;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: #17a2b8;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons i:hover {
+      transform: scale(1.2);
+      color: #fff;
+    }
+
+    .circular-skill {
+      display: inline-block;
+      position: relative;
+      text-align: center;
+    }
+
+    .circular-skill svg {
+      transform: rotate(-90deg);
+    }
+
+    .circular-skill div {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -30%);
+      font-size: 14px;
+    }
+
+    footer {
+      background-color: #111;
+    }
+
+    button {
+      border-radius: 25px;
+    }
+
+    .progress {
+      background-color: #cbc3c3;
+    }
+
+    .progress-bar {
+      transition: width 1s ease-in-out;
+    }
+
+    .bg-consistent {
+  background-color: #000;
+  color: #fff;
+}
+
+    
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <!-- Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- React App -->
+  <script type="text/babel">
+    const useTyped = (ref, strings) => {
+      React.useEffect(() => {
+        if (ref.current) {
+          const typed = new Typed(ref.current, {
+            strings,
+            typeSpeed: 60,
+            backSpeed: 30,
+            loop: true,
+          });
+          return () => typed.destroy();
+        }
+      }, [ref, strings]);
+    };
+
+    function App() {
+      const typingRef = React.useRef(null);
+      useTyped(typingRef, ['Web Developer', 'UI Designer']);
+
+      const techSkills = [
+        { name: 'HTML', value: 90 },
+        { name: 'CSS', value: 70 },
+        { name: 'JavaScript', value: 85 },
+        { name: 'Python', value: 60 },
+        { name: 'React', value: 75 }
+      ];
+
+      const softSkills = [
+        { name: 'Creativity', value: 90 },
+        { name: 'Communication', value: 65 },
+        { name: 'Problem Solving', value: 75 },
+        { name: 'Teamwork', value: 85 }
+      ];
+
+      return (
+        <div>
+          
+          {/* Navbar */}
+          <nav className="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div className="container">
+              <a className="navbar-brand" href="#home">Portfolio</a>
+              <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span className="navbar-toggler-icon"></span>
+              </button>
+              <div className="collapse navbar-collapse" id="navbarNav">
+                <ul className="navbar-nav ms-auto">
+                  {['Home', 'About', 'Services', 'Projects','Skills', 'Contact'].map(section => (
+                    <li className="nav-item" key={section}>
+                      <a className="nav-link" href={`#${section.toLowerCase()}`}>{section}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </nav>
+
+          {/* Hero Section */}
+          <section id="home" className="hero-section py-5 bg-dark text-white" data-aos="fade-up">
+  <div className="container">
+    <div className="row align-items-center">
+      
+      {/* Text Content - Left Side */}
+      <div className="col-md-6 text-md-start text-center mb-4 mb-md-0" data-aos="fade-right">
+        <p className="mb-1 text-secondary">👋 Hello, I'm</p>
+        <h1 className="display-4 fw-bold text-info">Kotha Lahari</h1>
+        <h3 className="mb-3">I'm a <span ref={typingRef} className="text-primary"></span></h3>
+        <p className="lead">
+          Creative and detail-oriented Web Designer focused on building beautiful, responsive, and functional websites. Passionate about front-end development and modern UI trends.
+        </p>
+
+        {/* Social Icons */}
+        <div className="d-flex justify-content-md-start justify-content-center gap-3 mt-4">
+          <a href="https://www.linkedin.com/in/lahari-kotha-13a838342?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" className="text-info fs-4"><i className="bi bi-linkedin"></i></a>
+          <a href="https://github.com/laharikotha" className="text-info fs-4"><i className="bi bi-github"></i></a>
+        </div>
+
+        {/* CTA Button */}
+        <a href="#about" className="btn btn-info mt-4 px-4 py-2 fw-semibold">More About Me</a>
+      </div>
+
+      {/* Image - Right Side */}
+      <div className="col-md-6 text-center" data-aos="zoom-in">
+        <img 
+          src="image.jpg" 
+          alt="Kotha Lahari" 
+          className="img-fluid rounded-circle shadow"
+          style={{ width: '250px', border: '6px solid #17a2b8' }}
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+          {/* About */}
+        <section id="about" className="py-5 bg-dark text-white" data-aos="fade-up">
+  <div className="container">
+    <h2 className="text-center text-info mb-5">About Me</h2>
+    <div className="row justify-content-center">
+      <div className="col-lg-10">
+        <div className="card bg-black border-info rounded-4 shadow-lg p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+          <div className="text-center flex-shrink-0" data-aos="zoom-in">
+            <img
+              src="images.jpeg"
+              alt="Profile"
+              className="img-fluid rounded-circle border border-info"
+              style={{ width: '180px', height: '180px', objectFit: 'cover' }}
+            />
+            <h5 className="mt-3 text-info">Web Developer</h5>
+          </div>
+          <div className="flex-grow-1" data-aos="fade-left">
+            <p className="mb-3 text-white">
+              👋 Hi, I’m a <strong>self-taught Web Developer</strong> who loves crafting clean, responsive interfaces. I thrive on creating
+              interactive, user-focused designs while continuously learning new tools and frameworks.
+            </p>
+            <p className="mb-3 text-white">
+              My current tech stack includes:
+              <span className="badge bg-info text-dark mx-2">HTML</span>
+              <span className="badge bg-info text-dark mx-2">CSS</span>
+              <span className="badge bg-info text-dark mx-2">JavaScript</span>
+              <span className="badge bg-info text-dark mx-2">React</span>
+            </p>
+            <a
+              href="cv1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline-info mt-2"
+            >
+              View Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+         {/* Services */}
+<section id="services" className="py-5 bg-black">
+  <div className="container">
+    <h2 className="text-center text-info mb-5">My Services</h2>
+    <div className="row g-4">
+      {[
+        {
+          icon: "bi-layers",
+          title: "UI/UX Design",
+          lines: [
+            "Creating intuitive and user-friendly interfaces with a focus on user experience, accessibility, and engagement.",
+            "I specialize in crafting wireframes, prototypes, and user flows using tools like Figma and Adobe XD.",
+            "My goal is to create seamless and visually consistent digital journeys that enhance usability while aligning with your brand identity.",
+            "I consider factors such as user behavior, responsive design, and visual hierarchy to make sure your product feels as good as it looks."
+          ]
+        },
+        {
+          icon: "bi-display",
+          title: "Web Design",
+          lines: [
+            "Designing responsive, visually appealing websites that reflect your brand and function seamlessly across all devices.",
+            "I build structured layouts using HTML5, CSS3, JavaScript, and libraries like Bootstrap or Tailwind CSS.",
+            "From landing pages to full website designs, I ensure mobile optimization, fast loading times, and consistent branding.",
+            "Whether it’s a portfolio, business website, or eCommerce store, I focus on performance, interactivity, and aesthetic harmony."
+          ]
+        },
+        {
+          icon: "bi-phone",
+          title: "App Design",
+          lines: [
+            "Crafting modern, high-performing app interfaces with clean layouts and thoughtful user interactions for mobile platforms.",
+            "I design interfaces for both Android and iOS with a focus on intuitive navigation, modern UI trends, and user-centric design.",
+            "Using scalable design systems, I ensure smooth workflows between design and development, enabling faster and more efficient builds."
+          ]
+        }
+      ].map((service, i) => (
+        <div className="col-md-12" key={service.title} data-aos="fade-up" data-aos-delay={i * 100}>
+          <div className="d-flex bg-dark border border-info rounded-4 p-4 shadow-sm h-100 flex-md-row flex-column">
+            <div className="me-md-4 text-center text-md-start mb-3 mb-md-0">
+              <i className={`bi ${service.icon} text-info`} style={{ fontSize: '2rem' }}></i>
+              <h5 className="mt-2 text-info">{service.title}</h5>
+              <span className="badge bg-info text-dark">{`${service.lines.length} Highlights`}</span>
+            </div>
+            <ul className="list-unstyled mb-0 text-white">
+              {service.lines.map((line, idx) => (
+                <li key={idx} className="mb-2">
+                  <i className="bi bi-chevron-right text-info me-2"></i>{line}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+          {/* Projects */}
+          <section id="projects" className="py-5 bg-dark" data-aos="fade-right">
+            <div className="container">
+              <h2 className="text-center mb-4">Latest <span className="text-info">Projects</span></h2>
+              <div className="row">
+                {[
+                  {
+  title: 'Portfolio Website',
+  img: 'p.jpg.png',
+  desc: 'A personal portfolio built using React and Bootstrap, showcasing projects, skills, and contact details with a responsive layout and smooth animations for an interactive user experience.'
+},
+{
+  title: 'Real State',
+  img: 'real state.png',
+  desc: 'A responsive real estate web application built with React and Bootstrap, featuring dynamic property listings, and sleek animations for a seamless browsing experience.'
+},
+{
+  title: 'Weather App',
+  img: 'w.jpg.png',
+  desc: 'A modern weather application that fetches real-time weather data using the OpenWeatherMap API. Features include location search, dynamic icons, temperature conversion, and a sleek, mobile-friendly UI.'
+},
+{
+  title: 'Coffee Cloud',
+  img: 'react.jpg.png',
+  desc: 'A Coffee cafe website built with React, showcasing premium coffee blends, menu details, and online ordering with a modern, mobile-friendly design and smooth animations.'
+},
+{
+  title: 'Mobile Awareness Website', 
+  img: 'csp.jpg.png', 
+  desc: 'An informative and responsive website designed to raise awareness about mobile phone safety, responsible usage, and digital well-being. Built with clean HTML, CSS, and JavaScript.' 
+},
+{
+  title: 'Moviebuzz Website',
+  img: 'movie.png',
+  desc: 'A dynamic movie browsing platform built with HTML, CSS, and JavaScript, featuring trending films, search functionality, and detailed movie pages for an engaging user experience.'
+}
+
+
+                ].map((project, index) => (
+                  <div className="col-md-4 mb-4" key={index} data-aos="fade-up" data-aos-delay={index * 100}>
+                    <div className="card bg-dark border border-info h-100 text-white">
+                      <img src={project.img} className="card-img-top" alt={project.title} data-aos="zoom-in"/>
+                      <div className="card-body">
+                        <h5 className="card-title text-info">{project.title}</h5>
+                        <p className="card-text">{project.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Skills */}
+         <section id="skills" className="py-5 bg-black">
+  <div className="container">
+    <h2 className="text-center text-info mb-5">Skills</h2>
+    
+    <div className="row">
+      {/* Technical Skills */}
+      <div className="col-md-6">
+        <h4 className="mb-4">Technical Skills</h4>
+        {techSkills.map((skill, i) => (
+          <div className="card bg-black border-info mb-3" data-aos="fade-right" data-aos-delay={i * 100} key={skill.name}>
+            <div className="card-body text-white">
+              <div className="d-flex justify-content-between">
+                <strong>{skill.name}</strong>
+                <span>{skill.value}%</span>
+              </div>
+              <div className="progress mt-2" style={{ height: '8px' }}>
+                <div className="progress-bar bg-info" role="progressbar" style={{ width: `${skill.value}%` }}></div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Professional Skills */}
+      <div className="col-md-6">
+        <h4 className="mb-4">Professional Skills</h4>
+        <div className="row">
+          {softSkills.map((skill, i) => (
+            <div className="col-sm-6 mb-4" key={skill.name} data-aos="zoom-in" data-aos-delay={i * 150}>
+              <div className="card text-center bg-black border-info h-100 text-white">
+                <div className="card-body">
+                  <i className="bi bi-stars fs-1 text-info mb-2"></i>
+                  <h5 className="card-title">{skill.name}</h5>
+                  <span className="badge bg-info fs-6">{skill.value}%</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+          {/* Contact */}
+            <section id="contact" className="py-5 bg-dark text-white" data-aos="fade-up">
+  <div className="container">
+    <h2 className="text-center text-info mb-5">Get in Touch</h2>
+    <div className="row align-items-center">
+      
+      {/* Contact Info */}
+      <div className="col-md-5 mb-4 mb-md-0">
+        <div className="mb-3 d-flex align-items-center">
+          <i className="bi bi-envelope-fill text-info me-3 fs-4"></i>
+          <span>laharikotha@gmail.com</span>
+        </div>
+        <div className="mb-3 d-flex align-items-center">
+          <i className="bi bi-telephone-fill text-info me-3 fs-4"></i>
+          <span>0123456789</span>
+        </div>
+        <div className="mb-3 d-flex align-items-center">
+          <i className="bi bi-geo-alt-fill text-info me-3 fs-4"></i>
+          <span>Hyderabad, India</span>
+        </div>
+      </div>
+
+      {/* Contact Form */}
+      <div className="col-md-7">
+        <form onSubmit={e => { e.preventDefault(); alert("Message submitted!"); e.target.reset(); }}>
+          <div className="row g-3">
+            <div className="col-md-6">
+              <input type="text" className="form-control" placeholder="Your Name" required />
+            </div>
+            <div className="col-md-6">
+              <input type="email" className="form-control" placeholder="Your Email" required />
+            </div>
+          </div>
+          <input type="text" className="form-control mt-3" placeholder="Subject" />
+          <textarea className="form-control mt-3" rows="4" placeholder="Your Message"></textarea>
+          <button type="submit" className="btn btn-info w-100 mt-4">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+          {/* Footer */}
+          <footer className="bg-black text-center py-3 mt-5 border-top border-info">
+  <p className="mb-0 text-white">&copy; 2025 <span className="text-info">Kotha Lahari</span> | All rights reserved</p>
+</footer>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  </script>
+</body>
+</html>
